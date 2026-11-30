@@ -26,6 +26,7 @@ In each recursive call, return both the height, as well as whether the subtree i
 Revisited 7/21/2025
 Revisited on 4/7/2025
 Revisited on 9/30/2024
+revisited 11/30/2026 with the solution 2 that stores the results in an array
 same solution as below
 """
 class Solution:
