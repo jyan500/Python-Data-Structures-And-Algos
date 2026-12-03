@@ -24,6 +24,58 @@ Output: [8,9,9,9,0,0,0,1]
 #     def __init__(self, val=0, next=None):
 #         self.val = val
 #         self.next = next
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def printNode(self, l):
+        res = []
+        while (l):
+            res.append(str(l.val))
+            l = l.next
+        return "->".join(res)
+       
+    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
+        """
+        Revisited on 12/3/2026, better solution with the same idea of padding
+        
+        Pad the shorter linked list with zeroes at the front to avoid edge cases
+        start 
+
+        Since the linked lists stores the digits in reverse order,
+        so the rightmost digit ends up being the first element in the linked list,
+        can start from the front
+        """
+        temp1 = l1
+        temp2 = l2
+        while (temp1.next or temp2.next):
+            if temp1.next and not temp2.next:
+                temp2.next = ListNode(0)
+            elif not temp1.next and temp2.next:
+                temp1.next = ListNode(0)
+            temp1 = temp1.next
+            temp2 = temp2.next
+
+        dummy = ListNode(0) 
+        temp = dummy
+        carryover = 0
+        while (l1 and l2):
+            digit = carryover + l1.val + l2.val
+            if digit >= 10:
+                temp.next = ListNode(digit - 10)
+                carryover = 1
+            else:
+                temp.next = ListNode(digit)
+                carryover = 0
+            l1 = l1.next
+            l2 = l2.next
+            temp = temp.next
+        if carryover > 0:
+            temp.next = ListNode(carryover)
+        return dummy.next
 
 class Solution:
     def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:

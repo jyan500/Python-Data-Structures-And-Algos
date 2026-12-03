@@ -1,6 +1,43 @@
 """
 https://leetcode.com/problems/koko-eating-bananas/
 """
+
+class Solution:
+    def minEatingSpeed(self, piles: List[int], h: int) -> int:
+        """
+        binary search based on rate
+        define the lowest and highest possible rate
+        
+        you can either eat one banana, or eat all of the bananas right away,
+        which is sum(piles)
+        """ 
+        import math
+        l = 1 
+        r = sum(piles)
+        res = 0
+
+        def calculate(rate):
+            # need to round up since completing a pile midway through still counts for the full hour
+            numHours = 0
+            # since you cannot eat all piles at once, even if you can fully eat a pile,
+            # that will count for the full hour, so you need to go through each pile one by one rather than
+            # the sum(piles)
+            for pile in piles:
+                numHours += math.ceil(pile/rate)
+            return numHours <= h
+
+        while (l <= r):
+            mid = l + (r-l)//2
+            canEat = calculate(mid)
+            # see if a lower rate can be found
+            if canEat:
+                res = mid
+                r = mid - 1
+            # cannot eat all bananas at this rate, needs to increase
+            else:
+                l = mid + 1
+        return res
+
 class Solution:
     def minEatingSpeed(self, piles: List[int], h: int) -> int:
         """
