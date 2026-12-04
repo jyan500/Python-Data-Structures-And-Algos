@@ -10,6 +10,41 @@ Space Complexity is
 O(Total amount), as the memoization dictionary should contain a key value pair
 for each amount
 '''
+
+"""
+Revisited with a different solution that relies on storing both the current index i
+and the remaining amount
+
+Time: O(N*amount)
+Space: O(N*amount)
+"""
+class Solution:
+    def coinChange(self, coins: List[int], amount: int) -> int:
+        N = len(coins)
+        memo = {}
+        def search(i, remaining): 
+            if remaining == 0 or i >= N:
+                if remaining == 0:
+                    return 0
+                # if we are not able to make a valid combination, return infinity
+                # as a placeholder so that the remainder of the recursion is still valid,
+                # in case we find another valid combination that overwrites this value
+                return float("inf")
+            # if we already know the min amount of coins needed from this point to reach remaining == 0,
+            # return the cached value
+            if (i, remaining) in memo:
+                return memo[(i, remaining)]
+            # take the current coin
+            take = float("inf")
+            if remaining - coins[i] >= 0:
+                take = 1 + search(i, remaining - coins[i])
+            # skip the current coin and move onto the next
+            skip = search(i+1, remaining)
+            memo[(i, remaining)] = min(take,skip)
+            return memo[(i, remaining)]
+        res = search(0, amount)
+        return -1 if res == float("inf") else res
+
 class Solution:
    	## bottom up solution 
     def coinChangeBottomUp(self, coins: List[int], amount: int)->int:
