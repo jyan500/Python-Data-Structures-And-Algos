@@ -21,6 +21,50 @@ Note: Solution MUST BE IN O(LogN)
 '''
 class Solution:
     def search(self, nums: List[int], target: int) -> int:
+        def findPeakIndex(l, r): 
+            """ 
+            Revisited 12/15/2026
+            Using iterative binary search
+            in rotated sorted array, there is a pivot index where everything to the left is greater than itself and everything to the right is also greater than itself
+            Normally, in a sorted array, everything to the right is greater, but everything to the left is less
+            """
+            mid = 0
+            while l < r:
+                mid = l + (r - l)//2
+                # if the element at right is less than the current,
+                # this indicates we're not at the peak index yet, and we need to search the right
+                if nums[mid] > nums[r]:
+                    l = mid + 1
+                else:
+                    # note that it's r = mid and NOT r = mid - 1, because its possible that
+                    # the mid is the answer we're looking for, so we don't want to throw it away
+                    # by doing mid - 1. On the contrary, the reason why l = mid + 1 is okay
+                    # is because we know that mid is guranteed to not be the answer since nums[mid] > nums[r], so we can skip past mid as the boundary and do mid + 1
+                    r = mid
+            return l
+        
+        peakIndex = findPeakIndex(0, len(nums)-1)
+        # try searching either side from 0 ... peakIndex, or peakIndex ... len(nums)-1
+        def search(l, r):
+            while (l <= r):
+                mid = l + (r - l)//2
+                if nums[mid] == target:
+                    return mid
+                elif nums[mid] < target:
+                    l = mid + 1
+                else:
+                    r = mid - 1
+            return -1
+        searchLeft = search(0, peakIndex)
+        searchRight = search(peakIndex, len(nums)-1)
+        if searchLeft != -1:
+            return searchLeft
+        return searchRight
+            
+
+
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
         """
         Revisited on 8/12/2025
         Revisited on 7/3/2025
