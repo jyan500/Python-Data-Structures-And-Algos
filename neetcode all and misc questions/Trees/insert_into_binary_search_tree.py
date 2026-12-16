@@ -18,6 +18,41 @@ O(LogN) to find out the proper insertion spot via binary search since this is a 
 
 Revisited on 11/14/2024 with the same solution
 """
+
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    """ 
+    Revisited 12/16/2026 with the same solution
+    Time: O(LogN)
+    space: O(H), even though we're using Binary Search, 
+    the worst possible tree configuration results in O(H) recursive stack ,
+    (Where it looks like a linked list with leaf nodes in one direction)
+    """
+    def insertIntoBST(self, root: Optional[TreeNode], val: int) -> Optional[TreeNode]:
+        if not root:
+            return TreeNode(val)
+        def insert(root: Optional[TreeNode], val: int) -> None:
+            # find the proper insertion point using binary search
+            if val < root.val:
+                if root.left:
+                    self.insertIntoBST(root.left, val)
+                else:
+                    # insert here
+                    root.left = TreeNode(val, None, None)
+            else:
+                if root.right:
+                    self.insertIntoBST(root.right, val)
+                else:
+                    # insert here
+                    root.right = TreeNode(val, None, None)
+        insert(root, val)
+        return root
+
 class Solution:
     def insertIntoBST(self, root: Optional[TreeNode], val: int) -> Optional[TreeNode]:
         if not root:
