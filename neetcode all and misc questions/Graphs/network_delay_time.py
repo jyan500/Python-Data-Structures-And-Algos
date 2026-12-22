@@ -1,7 +1,7 @@
 class Solution:
     def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:
         """
-        Revisited on 1/16/2026
+        Revisited on 1/16/2026, 12/21/2026
         1) build adjacency list, this is a directed graph, on each target node in the adjacency list,
         store a tuple of the target AND its weight
         2) Apply Djikstra's algorithm (BFS + minHeap), storing the current time and node into minHeap
