@@ -26,6 +26,44 @@ adjacency list = {0: [3], 1: [2,3], 2: [0, 4], 3: [1,4], 4: [0,2]}
 src = 0
 dest = 4
 '''
+
+class Solution:
+    """
+    Simpler solution 12/29/2026
+    O(E·k·log(E·k))
+    Each city is expanded at most k + 1 times
+    """
+    def findCheapestPrice(self, n: int, flights: List[List[int]], src: int, dst: int, k: int) -> int:
+        import heapq
+        minHeap = []
+        # build adjacency
+        adjacency = {}
+        for i in range(n):
+            adjacency[i] = []
+        for flight_src, dest, price in flights:
+            adjacency[flight_src].append([price, dest])
+        # ( current price, number of stops made, src )
+        heapq.heappush(minHeap, [0, 0, src])
+        """
+        different from most djikstra's algorithm questions.
+        Instead of a pure visited set, you track the least amount of stops we've seen so far
+        at each node. If we revisit a node, but have a greater amount of stops than we've seen before,
+        we don't recalculate.
+        """
+        best_stops = [float("inf")] * n
+        while (minHeap):
+            current_price, num_stops, cur = heapq.heappop(minHeap)
+            # if we reach the destination, this is the lowest price by default due to the min heap
+            if cur == dst:
+                return current_price
+            if num_stops >= best_stops[cur] or num_stops == k + 1:
+                continue
+            best_stops[cur] = num_stops
+            for price, dest in adjacency[cur]:
+                heapq.heappush(minHeap, [current_price + price, num_stops + 1, dest])
+        return -1 
+
+
 class Solution:
     def findCheapestPrice(self, n: int, flights: List[List[int]], src: int, dst: int, k: int) -> int:
         """
