@@ -10,6 +10,31 @@ class Node:
         self.val = val
         self.neighbors = neighbors if neighbors is not None else []
 """
+class Solution:
+    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:
+        """
+        dfs with hashmap that maps the old node to new node
+        Revisited 12/28/2026
+        """ 
+        if not node:
+            return None
+        self.map = {}
+        def dfs(root):
+            # use the mapped version
+            if root in self.map:
+                return self.map[root]
+            # otherwise, create the new version
+            self.map[root] = Node(root.val, neighbors=[])
+            neighbors = []
+            for neighbor in root.neighbors:
+                # return the cloned node and append to neighbors
+                node = dfs(neighbor)
+                neighbors.append(node)
+            self.map[root].neighbors = neighbors
+            return self.map[root]
+
+        copy = dfs(node)
+        return copy
 
 class Solution:
     def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:
