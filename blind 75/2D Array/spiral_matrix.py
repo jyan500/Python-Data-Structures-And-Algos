@@ -6,6 +6,57 @@
 	concept: iterate through the indicies in a spiral fashion, by keeping within the boundaries of the 
 	matrix without hitting a coordinates that we've already visited
 '''
+class Solution:
+    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:
+        """
+        Different solution than the others which doesn't use additional O(N) Space,
+        O(N*M) time still.
+        boundaries top, right, bottom, left
+        iterate through each direction, 
+        the top should never exceed the bottom,
+        left should never exceed the right
+        1  2  3  4
+        5  6  7  8
+        9 10 11 12
+        """
+        res = []
+        top = 0
+        right = len(matrix[0])-1
+        bottom = len(matrix)-1
+        left = 0
+        # the amount of levels that we need to loop through
+        # is equal to len(rows) - 2
+
+        # amount of levels
+        while top <= bottom and left <= right:
+            for j in range(left, right+1):
+                res.append(matrix[top][j])
+            # note that if there's more columns than rows, the inner layer may only have one row,
+            # so we only count that one row and break afterwards to avoid double counting by
+            # iterating the bottom portion
+            if top == bottom:
+                break
+            # loop through the last column in this layer, excluding the overlapping first element
+            for j in range(top+1, bottom+1):
+                res.append(matrix[j][right])
+            # note that if there's more rows than columns, the inner layer may only have one column,
+            # so we only count that one column and break afterwards to avoid double counting by
+            # iterating the bottom portion
+            if left == right:
+                break
+            for j in range(right-1,left-1,-1):
+                res.append(matrix[bottom][j])
+
+            for j in range(bottom-1,top,-1):
+                res.append(matrix[j][left])
+            top += 1
+            right -= 1
+            bottom -= 1
+            left += 1
+        return res
+
+
+
 """
 Revisited 1/28/2026 with similar solution as below
 """
